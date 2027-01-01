@@ -18,17 +18,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check workflow version
-        run: |
-          echo "UMBRA WORKFLOW VERSION 2"
-          echo "Current branch: $GITHUB_REF"
-          echo "Manifest location:"
-          ls -la app/src/main/
-          echo "Manifest content:"
-          cat -A app/src/main/AndroidManifest.xml
-          echo "XML validation:"
-          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('XML IS VALID')"
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -44,6 +33,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Check AndroidManifest
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('XML IS VALID')"
 
       - name: Build APK
         run: gradle assembleDebug --stacktrace
