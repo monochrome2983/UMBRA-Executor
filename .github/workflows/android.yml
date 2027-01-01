@@ -1,0 +1,40 @@
+
+name: UMBRA Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build UMBRA APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Check project files
+        run: |
+          echo "UMBRA build environment initialized"
+          echo "Waiting for Android project files"
+
+      - name: Upload build information
+        uses: actions/upload-artifact@v4
+        with:
+          name: umbra-build-info
+          path: README.md
